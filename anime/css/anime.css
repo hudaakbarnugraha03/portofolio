@@ -1,0 +1,102 @@
+/* Lapisan gaya anime di atas ../css/gaya.css */
+@font-face{font-family:"Dela Gothic One";src:url(../assets/font/dela-gothic-one-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0-FF,U+2000-206F}
+@font-face{font-family:"Dela Gothic One";src:url(../assets/font/dela-gothic-one-japanese-400-normal-1.woff2) format("woff2");font-display:swap;unicode-range:U+30A0-30FF}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/font/zen-kaku-gothic-new-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/font/zen-kaku-gothic-new-latin-700-normal.woff2) format("woff2");font-weight:600 900;font-display:swap}
+:root{--kertas:#fff;--nila:#0d1138;--malam:#141a4a;--kuning:#ffe45c;--redup:#4b5078;--tinta:4px solid #0d1138;--jatuh:7px 7px 0 #0d1138}
+body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500}
+h1,h2,h3,.nav-nama,.hitung b,.tombol,.lencana,.status{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;font-stretch:normal;letter-spacing:0}
+
+/* navigasi */
+.nav{background:#fff;border:3px solid #0d1138;border-radius:0;box-shadow:5px 5px 0 #0d1138;padding:5px 5px 5px 18px}
+.nav-nama{font-size:.9375rem}
+.nav nav a,.nav-tombol{border-radius:0;font-weight:700}
+.nav nav a:hover{background:var(--kuning)}
+.nav nav a:last-child:hover{background:var(--koral)}
+
+/* layar pertama */
+.hero{background:radial-gradient(circle,#8fd0ff 2.6px,transparent 3px) 0 0/18px 18px,#fff}
+.latar{position:absolute;inset:0;z-index:-1;clip-path:polygon(41% 0,100% 0,100% 100%,27% 100%);background:#0d1138}
+.latar i{position:absolute;inset:0;clip-path:polygon(calc(41% + 9px) 0,100% 0,100% 100%,calc(27% + 9px) 100%)}
+.latar .langit{background:url(../assets/gambar/langit.webp) 70% 30%/125% auto}
+.latar .fokus{background:url(../assets/gambar/fokus.webp) 50% 45%/cover;-webkit-mask:radial-gradient(circle at 58% 46%,#000 calc(var(--buka)*1%),transparent calc(var(--buka)*1% + .3%));mask:radial-gradient(circle at 58% 46%,#000 calc(var(--buka)*1%),transparent calc(var(--buka)*1% + .3%));transition:--buka .95s cubic-bezier(.5,0,.3,1);--buka:0}
+@property --buka{syntax:"<number>";inherits:false;initial-value:0}
+[data-aura] .latar .fokus{--buka:120}
+.jepang{position:absolute;z-index:0;right:calc(var(--tepi) - 6px);bottom:min(11vh,100px);margin:0;writing-mode:vertical-rl;font:400 min(8.6vw,18svh)/1 "Dela Gothic One",sans-serif;color:var(--kuning);-webkit-text-stroke:.13em #0d1138;paint-order:stroke fill;text-shadow:.05em .05em 0 #0d1138}
+.hero h1{font-size:min(6.1vw,14.5svh,8.6rem);line-height:1.02;top:max(19svh,118px);transform:skewX(-8deg);transform-origin:0 100%;z-index:2;color:#fff;-webkit-text-stroke:.17em #0d1138;paint-order:stroke fill;text-shadow:.07em .07em 0 var(--koral)}
+.ringkas{z-index:2;top:calc(max(19svh,118px) + min(6.1vw,14.5svh,8.6rem)*3.06 + 26px);gap:8px;font-weight:700}
+.ringkas li{background:#fff;border:3px solid #0d1138;padding:6px 14px 6px 10px;width:max-content;max-width:86vw}
+.panggung{left:60%}
+.tukar b{font-family:"Dela Gothic One";font-weight:400;font-size:1rem}
+.tukar{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);padding:8px 20px 8px 8px}
+.tukar svg{border-radius:0;border-width:0;background:var(--kuning);width:48px;height:48px;padding:11px;stroke-width:2.6}
+.tukar:hover{background:var(--kuning)}
+.tukar small{color:inherit}
+.info{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);width:206px;padding:4px 16px 14px;gap:14px;font-weight:500}
+.info>div{border-top:3px solid #0d1138;padding-top:12px}
+.info>div:first-child{border:0}
+.info b{font-weight:700}
+.hitung b{font-size:1.75rem}
+
+/* bagian dengan potongan miring */
+.pita{padding-block:clamp(96px,12vw,180px)}
+.pita.kontak{padding-bottom:28px}
+.pita>h2{font-size:clamp(2.5rem,6.6vw,6rem);line-height:1;transform:skewX(-8deg);transform-origin:0 100%;color:#fff;-webkit-text-stroke:.16em #0d1138;paint-order:stroke fill;text-shadow:.07em .07em 0 var(--koral);display:flex;flex-direction:column-reverse;gap:.35em;margin-bottom:clamp(44px,5vw,70px)}
+.kana{font-size:.27em;-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#0d1138;width:max-content;padding:.35em .8em}
+.tentang,.keahlian,.kontak{--m:min(5vw,70px);clip-path:polygon(0 var(--m),100% 0,100% calc(100% - var(--m)),0 100%);margin-block:calc(var(--m)*-1);position:relative;z-index:1}
+.kontak{clip-path:polygon(0 var(--m),100% 0,100% 100%,0 100%);margin-bottom:0}
+.tentang{background:radial-gradient(circle,#26307c 2.6px,transparent 3px) 0 0/18px 18px,#141a4a}
+.tentang .fakta{background:#fff;color:#0d1138;border:var(--tinta);box-shadow:7px 7px 0 var(--koral);padding:26px}
+.tentang .fakta dt{color:#c12a14;font-weight:700}
+.tentang .utama{font-weight:700}
+.pencapaian,.proyek{background:radial-gradient(circle,#dcefff 2.6px,transparent 3px) 0 0/18px 18px,#fff}
+.usaha{background:#fff}
+
+/* panel manga */
+.bingkai,.kartu .foto{--p:polygon(0 0,100% 3.5%,98.5% 100%,1.5% 97%);background:#0d1138;padding:6px;clip-path:var(--p);overflow:visible}
+.bingkai img,.kartu img{clip-path:var(--p);transition:scale .35s}
+.kartu .foto:hover img{scale:1}
+.kartu .foto:hover{background:var(--koral)}
+.kartu{transition:translate .2s}
+.kartu:hover{translate:0 -5px}
+.lencana{left:16px;top:20px;background:var(--kuning);clip-path:none;border:3px solid #0d1138;padding:6px 14px;transform:rotate(-4deg)}
+h3{font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.1}
+.acara{font-weight:700}
+.status{font-size:.875rem;transform:skewX(-8deg);font-weight:400}
+.tombol{clip-path:none;transform:skewX(-8deg);border:3px solid #0d1138;box-shadow:4px 4px 0 #0d1138;padding-inline:20px;font-size:.9375rem;transition:translate .12s,box-shadow .12s,background .12s}
+.tombol:hover,.tombol:focus-visible{background:var(--kuning);color:#0d1138;translate:2px 2px;box-shadow:2px 2px 0 #0d1138}
+.tombol.sepi{background:#fff}
+.tombol.sepi:hover,.tombol.sepi:focus-visible{background:var(--kuning);color:#0d1138}
+.aksi{gap:14px}
+.tiga>div{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);padding:24px}
+.tiga{gap:clamp(24px,2.6vw,36px)}
+.alat li{border:2.5px solid #0d1138;font-weight:700;padding:6px 12px 6px 9px}
+.poin li{font-weight:700}
+
+.kontak{background:var(--koral) url(../assets/gambar/fokus.webp) 60% 40%/cover}
+.kontak .teks{font-weight:700}
+.kontak ul{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);max-width:480px}
+.kontak ul a,.kontak ul li:last-child a{border:0;padding-inline:20px}
+.kontak ul li+li a{border-top:3px solid #0d1138}
+.kontak ul a:hover{padding-inline:20px;background:var(--kuning);color:inherit}
+.kontak .hias{width:min(54vw,860px);right:max(-1vw,-20px)}
+footer span{background:#fff;border:2.5px solid #0d1138;padding:3px 12px}
+
+dialog{border:5px solid #0d1138}
+dialog::backdrop{background:#0d1138d9}
+
+@media (prefers-reduced-motion:no-preference){
+  /* hentakan kecil saat berubah wujud */
+  [data-aura] .panggung{animation:hentak .5s .1s}
+  @keyframes hentak{0%,100%{margin-left:0}15%{margin-left:-9px}30%{margin-left:8px}45%{margin-left:-6px}60%{margin-left:5px}80%{margin-left:-2px}}
+}
+@media (max-width:1100px){.panggung{left:64%}.jepang{display:none}}
+@media (max-width:900px){.pita.kontak{padding-bottom:0}.kontak .hias{width:min(118vw,820px);right:auto;margin-top:10px}.nav nav{border-radius:0;border:3px solid #0d1138;box-shadow:5px 5px 0 #0d1138}}
+@media (max-width:700px),(max-aspect-ratio:1/1){
+  .hero h1{font-size:min(13.4vw,6.6rem);padding-left:.08em}
+  .latar{clip-path:polygon(0 46%,100% 34%,100% 100%,0 100%)}
+  .latar i{clip-path:polygon(0 calc(46% + 7px),100% calc(34% + 7px),100% 100%,0 100%)}
+  .latar .langit{background-size:auto 120%}
+  .panggung{left:50%}
+  .tukar{border-radius:0;box-shadow:5px 5px 0 #0d1138;background:#fff;right:calc(var(--tepi) + 4px)}
+}

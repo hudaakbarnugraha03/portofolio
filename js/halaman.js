@@ -1,5 +1,6 @@
 /* Menyusun halaman dari data di isi.js. Biasanya tidak perlu diubah. */
 {
+  const AKAR = document.documentElement.dataset.akar || ""; // versi anime ada satu folder di dalam
   const $ = (s) => document.querySelector(s);
   const e = (s = "") => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const tiap = (daftar, f) => (daftar || []).map(f).join("");
@@ -47,7 +48,7 @@
       </article>`)],
     ["keahlian", "Keahlian", ISI.keahlian, (d) => `<div class="tiga">${tiap(d, (k) => `
       <div><h3>${e(k.judul)}</h3><p class="teks">${e(k.teks)}</p>
-        <ul class="alat">${tiap(k.alat, (a) => `<li>${a.ikon ? `<img src="assets/ikon/${e(a.ikon)}.svg" alt="">` : "<i></i>"}${e(a.nama)}</li>`)}</ul>
+        <ul class="alat">${tiap(k.alat, (a) => `<li>${a.ikon ? `<img src="${AKAR}assets/ikon/${e(a.ikon)}.svg" alt="">` : "<i></i>"}${e(a.nama)}</li>`)}</ul>
       </div>`)}</div>`],
     ["proyek", "Proyek", P, (d) => `<div class="kisi">${tiap(d, (p, i) => `
       <article class="kartu">

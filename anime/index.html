@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id" data-akar="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huda Akbar Nugraha anime</title>
+<meta name="description" content="Portofolio Huda Akbar Nugraha: proyek, keahlian, dan pencapaian.">
+<meta name="theme-color" content="#eef0f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff4a2e' d='M16 1l15 15-15 15L1 16z'/%3E%3Cpath fill='%23141a4a' d='M16 9l7 7-7 7-7-7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../css/gaya.css">
+<link rel="stylesheet" href="css/anime.css">
+</head>
+<body>
+<a class="lompat" href="#isi">Langsung ke isi</a>
+
+<header class="nav">
+  <a class="nav-nama" href="#atas"></a>
+  <button class="nav-tombol" id="menu" aria-expanded="false" aria-controls="tautan">Menu</button>
+  <nav id="tautan" aria-label="Bagian halaman"></nav>
+</header>
+
+<main id="isi">
+  <section class="hero" id="atas">
+    <div class="latar" aria-hidden="true"><i class="langit"></i><i class="fokus"></i></div>
+    <p class="jepang" lang="ja" aria-hidden="true"></p>
+    <h1></h1>
+    <ul class="ringkas"></ul>
+    <div class="panggung">
+      <canvas class="bayang" aria-hidden="true"></canvas>
+      <canvas class="bayang" aria-hidden="true"></canvas>
+      <img id="potret" alt="">
+      <canvas id="kanvas" aria-hidden="true"></canvas>
+    </div>
+    <button class="tukar" id="tukar" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h13l-4-4M19 15H6l4 4"/></svg>
+      <span><b>Tampilkan aura</b><small>Ganti potret</small></span>
+    </button>
+    <aside class="info" aria-label="Sekilas"></aside>
+  </section>
+  <div id="bagian"></div>
+</main>
+
+<dialog id="detail" aria-labelledby="detail-judul"></dialog>
+
+<script src="../js/isi.js"></script>
+<script src="../js/halaman.js"></script>
+<script src="js/anime.js"></script>
+<script src="../js/potret.js"></script>
+</body>
+</html>

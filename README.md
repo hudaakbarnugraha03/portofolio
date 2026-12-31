@@ -23,10 +23,16 @@ Untuk membuat versi aura, unggah foto Anda ke alat gambar AI, lalu minta:
 
 Gambar proyek berukuran 1260 × 840 piksel.
 
+## Versi anime
+
+Folder `anime/` berisi versi bergaya anime. Teksnya tetap diambil dari `js/isi.js`, jadi sekali ubah, kedua versi ikut berubah. Gambarnya terpisah di `anime/assets/gambar/` dengan nama file yang sama, dan tulisan katakana di layar pertama diatur di `anime/js/anime.js`.
+
+Buka `anime/index.html`, atau alamat situs Anda ditambah `/anime/` setelah tayang.
+
 ## Menayangkan di GitHub Pages
 
 Buka **Settings → Pages** di repo ini, pilih **Deploy from a branch**, lalu pilih branch dan folder `/ (root)`.
 
 ## Kredit
 
-Gambar patung dan ular dibuat khusus untuk situs ini. Font [Mona Sans](https://github.com/github/mona-sans) (SIL OFL 1.1). Logo alat dari [Simple Icons](https://simpleicons.org) (CC0).
+Gambar patung, tokoh anime, dan ular dibuat khusus untuk situs ini. Font Mona Sans, Dela Gothic One, dan Zen Kaku Gothic New (SIL OFL 1.1). Logo alat dari [Simple Icons](https://simpleicons.org) (CC0).
