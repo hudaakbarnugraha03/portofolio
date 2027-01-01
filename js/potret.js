@@ -24,7 +24,7 @@
   cb.fillStyle = g; cb.fillRect(0, 0, 128, 128);
 
   let gambar = [], aktif = 0, W = 0, H = 0, S = 1;
-  let titik = [], ujung = null, sasaran = null, terakhir = 0, mulaiTukar = 0, putar = 0, demo = 0, nomor = 0;
+  let titik = [], ujung = null, sasaran = null, terakhir = 0, mulaiTukar = 0, putar = 0, demo = 0;
 
   // Benih untuk animasi tukar: gumpalan yang tumbuh dari tempat berbeda.
   const benih = Array.from({ length: 22 }, (_, i) => {
@@ -50,7 +50,8 @@
     bayang.forEach((c, i) => {
       c.width = W; c.height = H;
       const b = c.getContext("2d");
-      b.shadowColor = GAYA.bayangan || "rgba(20,26,74,.34)"; b.shadowBlur = H * (GAYA.kabur ?? 0.045); b.shadowOffsetX = H * 0.026; b.shadowOffsetY = H * 0.018;
+      b.shadowColor = GAYA.bayangan || "rgba(20,26,74,.34)"; b.shadowBlur = H * (GAYA.kabur ?? 0.045); b.shadowOffsetX = H * 0.026 + W * 2; b.shadowOffsetY = H * 0.018;
+      b.translate(-W * 2, 0); // gambarnya di luar kanvas, hanya bayangannya yang jatuh di sini
       taruh(b, gambar[i]);
     });
     lukis(performance.now());
@@ -71,14 +72,6 @@
         c.moveTo(p.x + nx * rp, p.y + ny * rp); c.lineTo(q.x + nx * r, q.y + ny * r);
         c.lineTo(q.x - nx * r, q.y - ny * r); c.lineTo(p.x - nx * rp, p.y - ny * rp);
         c.fill();
-        if (q.duri) { // taji tajam di sisi sapuan, seperti sabetan energi
-          const s = q.duri > 0 ? 1 : -1, t = r * Math.abs(q.duri);
-          c.beginPath();
-          c.moveTo(q.x + nx * s * r * 0.8 + dx / d * r * 0.45, q.y + ny * s * r * 0.8 + dy / d * r * 0.45);
-          c.lineTo(q.x + nx * s * t - dx / d * r * 0.7, q.y + ny * s * t - dy / d * r * 0.7);
-          c.lineTo(q.x + nx * s * r * 0.8 - dx / d * r * 0.35, q.y + ny * s * r * 0.8 - dy / d * r * 0.35);
-          c.fill();
-        }
       }
       p = q;
     }
@@ -113,14 +106,16 @@
     // 3. garis tepi = bentuk yang lebih besar dikurangi bentuk asli; hanya terlihat di atas gambar
     const tebal = Math.max(1.6 * S, H * 0.0032) * (GAYA.tebal || 1);
     ct.globalCompositeOperation = "source-over"; ct.clearRect(0, 0, W, H);
+    if (GAYA.datar) { ct.fillStyle = GAYA.tinta; bentuk(ct, titik, gumpal, tebal * 2.1); }  // dua warna datar, tanpa blur
     ct.fillStyle = PIJAR; bentuk(ct, titik, gumpal, tebal);
     ct.globalCompositeOperation = "destination-out"; bentuk(ct, titik, gumpal, 0);
     ctx.globalCompositeOperation = "source-atop";
-    ctx.shadowColor = PIJAR; ctx.shadowBlur = tebal * 5; ctx.drawImage(tepi, 0, 0); ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
+    if (!GAYA.datar) { ctx.shadowColor = PIJAR; ctx.shadowBlur = tebal * 5; }
+    ctx.drawImage(tepi, 0, 0); ctx.shadowBlur = 0; ctx.shadowColor = "transparent";
     // 4. sisa pijar di ekor yang memudar
     const cahaya = (x, y, r, a) => { ctx.globalAlpha = a; ctx.drawImage(bara, x - r, y - r, r * 2, r * 2); };
-    titik.forEach((q, i) => { if (i % 3 === 0 && q.u > 0.5 && q.u < 1) cahaya(q.x, q.y, R * 1.05, Math.sin((q.u - 0.5) * 2 * Math.PI) * 0.34); });
-    gumpal.forEach((b, i) => { if (i % 2 === 0 && b.u > 0 && b.u < 1) cahaya(b.x, b.y, b.r * 0.9, Math.sin(b.u * Math.PI) * 0.6); });
+    if (!GAYA.datar) titik.forEach((q, i) => { if (i % 3 === 0 && q.u > 0.5 && q.u < 1) cahaya(q.x, q.y, R * 1.05, Math.sin((q.u - 0.5) * 2 * Math.PI) * 0.34); });
+    if (!GAYA.datar) gumpal.forEach((b, i) => { if (i % 2 === 0 && b.u > 0 && b.u < 1) cahaya(b.x, b.y, b.r * 0.9, Math.sin(b.u * Math.PI) * 0.6); });
     ctx.globalAlpha = 1;
 
     if (maju === 1) {
@@ -143,11 +138,14 @@
       if (d > 0.6 * S) {
         const n = Math.ceil(d / (H * 0.012));
         for (let i = 1; i <= n; i++) {
-          titik.push({ x: ujung.x + dx * i / n, y: ujung.y + dy * i / n, t: kini - dt * (1 - i / n), k: Math.min(1, 0.45 + d / (H * 0.02)), putus: ujung.baru,
-            duri: GAYA.duri && nomor++ % 9 === 0 ? (nomor % 2 ? 1 : -1) * (1.25 + Math.random() * 0.55) : 0 });
+          titik.push({ x: ujung.x + dx * i / n, y: ujung.y + dy * i / n, t: kini - dt * (1 - i / n), k: Math.min(1, 0.45 + d / (H * 0.02)), putus: ujung.baru });
           ujung.baru = false;
         }
         ujung.x += dx; ujung.y += dy;
+        if (GAYA.saatGosok) {
+          const k = panggung.getBoundingClientRect();
+          GAYA.saatGosok({ x: k.left + scrollX + ujung.x / S, y: k.top + scrollY + ujung.y / S, dx: dx / S, dy: dy / S, fx: ujung.x / W, fy: ujung.y / H });
+        }
       }
     }
     titik = titik.filter((q) => kini - q.t < UMUR);
@@ -161,11 +159,15 @@
     demo = 0; sasaran = null;
     const ya = aktif === 0;
     tukar.setAttribute("aria-pressed", ya);
-    document.documentElement.toggleAttribute("data-aura", ya);
+    const tunda = (!tenang.matches && ya && GAYA.tunda) || 0;  // jeda ancang-ancang sebelum berubah
+    setTimeout(() => {
+      document.documentElement.toggleAttribute("data-aura", ya);
+      bayang.forEach((c, i) => c.classList.toggle("nyala", i === (ya ? 1 : 0)));
+    }, tunda);
+    GAYA.saatTukar?.(ya);
     tukar.querySelector("b").textContent = ya ? "Tampilkan potret" : "Tampilkan aura";
-    bayang.forEach((c, i) => c.classList.toggle("nyala", i === (ya ? 1 : 0)));
     if (tenang.matches) { aktif = 1 - aktif; titik = []; lukis(performance.now()); return; }
-    mulaiTukar = performance.now(); jalan();
+    mulaiTukar = performance.now() + tunda; jalan();
   }
 
   Promise.all([muat(ISI.potret), muat(ISI.aura)]).then((hasil) => {

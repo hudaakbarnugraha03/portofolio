@@ -7,6 +7,12 @@
 body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500}
 h1,h2,h3,.nav-nama,.hitung b,.tombol,.lencana,.status{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;font-stretch:normal;letter-spacing:0}
 
+/* Sakuga VFX */
+:root{--sk-ink:#0d1138;--sk-card:#ff4a2e;--sk-acc:#ffe45c;--sk-soft:#8fd0ff;--sk-r:0px;--sk-bw:3px;--sk-btn-sh:5px 5px 0 #0d1138}
+sakuga-button::part(button){font:400 1rem/1.1 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;padding:14px 24px;color:#0d1138}
+.fx-belakang{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+canvas.sakuga-fx{background:none;border:0;padding:0;margin:0;max-width:none;max-height:none;overflow:visible}
+
 /* navigasi */
 .nav{background:#fff;border:3px solid #0d1138;border-radius:0;box-shadow:5px 5px 0 #0d1138;padding:5px 5px 5px 18px}
 .nav-nama{font-size:.9375rem}
@@ -23,6 +29,7 @@ h1,h2,h3,.nav-nama,.hitung b,.tombol,.lencana,.status{font-family:"Dela Gothic O
 @property --buka{syntax:"<number>";inherits:false;initial-value:0}
 [data-aura] .latar .fokus{--buka:120}
 .jepang{position:absolute;z-index:0;right:calc(var(--tepi) - 6px);bottom:min(11vh,100px);margin:0;writing-mode:vertical-rl;font:400 min(8.6vw,18svh)/1 "Dela Gothic One",sans-serif;color:var(--kuning);-webkit-text-stroke:.13em #0d1138;paint-order:stroke fill;text-shadow:.05em .05em 0 #0d1138}
+.hero h1 span{width:max-content}
 .hero h1{font-size:min(6.1vw,14.5svh,8.6rem);line-height:1.02;top:max(19svh,118px);transform:skewX(-8deg);transform-origin:0 100%;z-index:2;color:#fff;-webkit-text-stroke:.17em #0d1138;paint-order:stroke fill;text-shadow:.07em .07em 0 var(--koral)}
 .ringkas{z-index:2;top:calc(max(19svh,118px) + min(6.1vw,14.5svh,8.6rem)*3.06 + 26px);gap:8px;font-weight:700}
 .ringkas li{background:#fff;border:3px solid #0d1138;padding:6px 14px 6px 10px;width:max-content;max-width:86vw}
@@ -39,6 +46,7 @@ h1,h2,h3,.nav-nama,.hitung b,.tombol,.lencana,.status{font-family:"Dela Gothic O
 .hitung b{font-size:1.75rem}
 
 /* bagian dengan potongan miring */
+.pita>h2{animation:none}
 .pita{padding-block:clamp(96px,12vw,180px)}
 .pita.kontak{padding-bottom:28px}
 .pita>h2{font-size:clamp(2.5rem,6.6vw,6rem);line-height:1;transform:skewX(-8deg);transform-origin:0 100%;color:#fff;-webkit-text-stroke:.16em #0d1138;paint-order:stroke fill;text-shadow:.07em .07em 0 var(--koral);display:flex;flex-direction:column-reverse;gap:.35em;margin-bottom:clamp(44px,5vw,70px)}

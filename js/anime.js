@@ -1,8 +1,6 @@
 /* Tambahan khusus versi anime. Dimuat setelah halaman.js dan sebelum potret.js. */
 const NAMA_JEPANG = "フダ"; // tulisan katakana besar di layar pertama
 
-window.GAYA_POTRET = { pijar: "#ffe45c", duri: true, tebal: 1.7, bayangan: "rgba(13,17,56,.55)", kabur: 0 };
-
 {
   const KATAKANA = {
     tentang: "プロフィール", pencapaian: "ハイライト", keahlian: "スキル",

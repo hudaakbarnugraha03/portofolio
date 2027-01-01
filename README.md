@@ -27,6 +27,12 @@ Gambar proyek berukuran 1260 × 840 piksel.
 
 Tulisan katakana di layar pertama dan di tiap judul diatur di `js/anime.js`.
 
+## Efek anime
+
+Ledakan, asap, sabetan, petir, dan tulisan seperti ドン! berasal dari [Sakuga VFX](https://sakuga-vfx.vercel.app), disimpan utuh di `vendor/sakuga-vfx/`. Kapan dan di mana efek itu muncul, termasuk warnanya, diatur di `js/efek.js`.
+
+Efek otomatis mati untuk pengunjung yang menyalakan "kurangi gerakan" di perangkatnya.
+
 ## Versi patung
 
 Folder `patung/` berisi versi pertama dengan patung krom 3D. Teksnya juga diambil dari `js/isi.js`, jadi sekali ubah, kedua versi ikut berubah. Gambarnya terpisah di `patung/assets/gambar/` dengan nama file yang sama.
@@ -39,4 +45,4 @@ Buka **Settings → Pages** di repo ini, pilih **Deploy from a branch**, lalu pi
 
 ## Kredit
 
-Gambar patung, tokoh anime, dan ular dibuat khusus untuk situs ini. Font Mona Sans, Dela Gothic One, dan Zen Kaku Gothic New (SIL OFL 1.1). Logo alat dari [Simple Icons](https://simpleicons.org) (CC0).
+Gambar patung, tokoh anime, dan ular dibuat khusus untuk situs ini. Font Mona Sans, Dela Gothic One, dan Zen Kaku Gothic New (SIL OFL 1.1). Logo alat dari [Simple Icons](https://simpleicons.org) (CC0). Efek dari [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) karya Justin Finkelman (MIT, lisensi di `vendor/sakuga-vfx/LICENSE`).

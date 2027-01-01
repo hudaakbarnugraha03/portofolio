@@ -91,13 +91,12 @@
   document.addEventListener("click", (ev) => {
     const t = ev.target.closest("[data-detail]");
     if (t) {
-      const p = P[t.dataset.detail];
+      const tunda = window.GAYA_HALAMAN?.tunda || 0, p = P[t.dataset.detail];
       dialog.innerHTML = `<img src="${e(p.gambar)}" alt=""><div class="dalam">
         <p class="label">${e(p.jenis)}, ${e(p.tahun)}</p><h3 id="detail-judul">${e(p.judul)}</h3>
         <p class="teks">${e(p.detail || p.teks)}</p><ul class="alat">${tiap(p.teknologi, (x) => `<li>${e(x)}</li>`)}</ul>
         <div class="aksi">${tombol(p.situs, "Buka situs")}${tombol(p.kode, "Lihat kode", "sepi")}<button class="tombol sepi" data-tutup>Tutup</button></div></div>`;
-      dialog.showModal();
-      dialog.scrollTop = 0;
+      setTimeout(() => { if (!dialog.open) { dialog.showModal(); dialog.scrollTop = 0; } }, tunda);
     } else if (ev.target === dialog || ev.target.closest("[data-tutup]")) dialog.close();
   });
 }
