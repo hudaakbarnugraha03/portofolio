@@ -1,4 +1,4 @@
-/* Lapisan gaya anime di atas ../css/gaya.css */
+/* Lapisan gaya anime di atas gaya.css */
 @font-face{font-family:"Dela Gothic One";src:url(../assets/font/dela-gothic-one-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0-FF,U+2000-206F}
 @font-face{font-family:"Dela Gothic One";src:url(../assets/font/dela-gothic-one-japanese-400-normal-1.woff2) format("woff2");font-display:swap;unicode-range:U+30A0-30FF}
 @font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/font/zen-kaku-gothic-new-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}

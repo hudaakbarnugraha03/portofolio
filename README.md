@@ -12,22 +12,26 @@ Efek di layar pertama memakai dua gambar di `assets/gambar/`:
 
 | File | Isi |
 | --- | --- |
-| `potret.webp` | Foto Anda, setengah badan, latar belakang sudah dihapus (transparan) |
-| `aura.webp` | Versi kedua dari foto yang sama, juga transparan |
+| `potret.webp` | Anda sebagai tokoh anime, setengah badan, latar belakang transparan |
+| `aura.webp` | Tokoh yang sama dalam mode kekuatan, juga transparan |
 
 Ukuran dan posisi badan di kedua gambar harus sama persis supaya wajahnya bertemu saat kursor lewat. Ukuran yang disarankan 2000 × 1640 piksel. Sisakan ruang di kiri dan kanan badan kalau aura Anda lebih lebar, misalnya ada ular yang melilit.
 
-Untuk membuat versi aura, unggah foto Anda ke alat gambar AI, lalu minta:
+Kalau ingin tokohnya mirip Anda, unggah foto Anda ke alat gambar AI, lalu minta dua gambar:
 
-> Ubah orang ini menjadi patung krom mengilap dengan ular merah, biru tua, dan biru muda melilit bahunya. Pertahankan pose, posisi, dan ukuran badan persis sama. Latar belakang transparan.
+> Ubah foto ini menjadi karakter anime setengah badan, garis tegas, cel-shading, latar transparan.
+
+> Karakter yang sama dengan pose, posisi, dan ukuran persis sama, dalam mode kekuatan: mata menyala, rambut berkibar, ular merah dan biru tua melilit bahu, latar transparan.
 
 Gambar proyek berukuran 1260 × 840 piksel.
 
-## Versi anime
+Tulisan katakana di layar pertama dan di tiap judul diatur di `js/anime.js`.
 
-Folder `anime/` berisi versi bergaya anime. Teksnya tetap diambil dari `js/isi.js`, jadi sekali ubah, kedua versi ikut berubah. Gambarnya terpisah di `anime/assets/gambar/` dengan nama file yang sama, dan tulisan katakana di layar pertama diatur di `anime/js/anime.js`.
+## Versi patung
 
-Buka `anime/index.html`, atau alamat situs Anda ditambah `/anime/` setelah tayang.
+Folder `patung/` berisi versi pertama dengan patung krom 3D. Teksnya juga diambil dari `js/isi.js`, jadi sekali ubah, kedua versi ikut berubah. Gambarnya terpisah di `patung/assets/gambar/` dengan nama file yang sama.
+
+Buka `patung/index.html`, atau alamat situs Anda ditambah `/patung/` setelah tayang.
 
 ## Menayangkan di GitHub Pages
 

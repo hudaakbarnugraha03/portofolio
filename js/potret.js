@@ -7,7 +7,7 @@
   const tukar = document.querySelector("#tukar");
   const tenang = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const GAYA = window.GAYA_POTRET || {};       // versi anime mengisi ini di anime/js/anime.js
+  const GAYA = window.GAYA_POTRET || {};       // versi anime mengisi ini di js/anime.js
   const PIJAR = GAYA.pijar || "#a9e2ff";       // warna garis tepi dan sisa pijar
   const UMUR = 950;          // lama jejak bertahan (ms)
   const JARI = 0.082;        // jari-jari sapuan, relatif terhadap tinggi gambar

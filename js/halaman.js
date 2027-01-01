@@ -1,6 +1,6 @@
 /* Menyusun halaman dari data di isi.js. Biasanya tidak perlu diubah. */
 {
-  const AKAR = document.documentElement.dataset.akar || ""; // versi anime ada satu folder di dalam
+  const AKAR = document.documentElement.dataset.akar || ""; // versi patung ada satu folder di dalam
   const $ = (s) => document.querySelector(s);
   const e = (s = "") => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
   const tiap = (daftar, f) => (daftar || []).map(f).join("");
