@@ -68,7 +68,7 @@
   let ke = 0;
   function tukar(ya) {
     const giliran = ++ke, nanti = (ms, f) => later(ms, () => giliran === ke && f());
-    const t = at($("#tukar")), c = at(panggung, 0.5, 0.37), k = at(panggung, 0.5, 0.96), b = Math.max(0.55, Math.min(1.25, c.h / 720));
+    const t = at($("#tukar")), c = at(panggung, 0.5, 0.452), k = at(panggung, 0.5, 0.96), b = Math.max(0.55, Math.min(1.25, c.h / 828));
     fx.burst(t.x, t.y, { r: 70, spikes: 15, life: 0.36 });
     pegas($("#tukar"), { sx: 1.16, sy: 0.62, r: -3 });
     P.accent = ya ? KUNING : KORAL;
@@ -100,8 +100,8 @@
     nanti(GAYA_POTRET.tunda + 420, () => fx.auraSwirl(k.x, k.y - 20, 330 * b, { life: 0.9, layer: belakang }));
     // Mata berkilat setelah wujudnya utuh.
     nanti(GAYA_POTRET.tunda + 1020, () => {
-      for (const u of [0.449, 0.555]) { const m = at(panggung, u, 0.368); fx.starNova(m.x, m.y, { r: 62 * b, life: 0.42 }); }
-      const m = at(panggung, 0.7, 0.2); sfx("kiraan", m.x, m.y, { size: 210 * b, life: 0.9, ...kuning });
+      for (const u of [0.456, 0.544]) { const m = at(panggung, u, 0.4507); fx.starNova(m.x, m.y, { r: 62 * b, life: 0.42 }); }
+      const m = at(panggung, 0.68, 0.3); sfx("kiraan", m.x, m.y, { size: 210 * b, life: 0.9, ...kuning });
     });
   }
 
