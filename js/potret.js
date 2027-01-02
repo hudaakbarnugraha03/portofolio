@@ -43,9 +43,10 @@
     c.drawImage(img, (W - w) / 2, H - h, w, h);
   };
 
-  // Aura bergerak (js/aura.js): api belakang + tokoh + api depan disusun ulang 12 kali per detik.
+  // Aura bergerak (js/aura.js): api belakang + tokoh + api depan disusun ulang di setiap bingkai layar.
   const AURA = window.AuraHitam;
-  let hidup = null, ch = null, detikAura = 2, waktuAura = 0, tampak = true;
+  let hidup = null, ch = null, detikAura = 2, waktuAura = 0, tampak = true, mutu = 1, rata = 16, hitung = 0;
+  const ukurAura = () => { hidup.width = Math.round(W * mutu); hidup.height = Math.round(H * mutu); susunAura(); };
   function susunAura() {
     const s = hidup.width / AURA.LEBAR;
     ch.setTransform(1, 0, 0, 1, 0, 0); ch.clearRect(0, 0, hidup.width, hidup.height);
@@ -54,9 +55,12 @@
   }
   function detak(kini) {
     requestAnimationFrame(detak);
-    if (!tampak || document.hidden || kini - waktuAura < 80 || (!aktif && !titik.length && !mulaiTukar)) return;
-    detikAura += Math.min(0.1, (kini - waktuAura) / 1000); waktuAura = kini;
-    susunAura();
+    if (!tampak || document.hidden || (!aktif && !titik.length && !mulaiTukar)) { waktuAura = 0; return; }
+    const jeda = waktuAura ? kini - waktuAura : 16; waktuAura = kini;
+    detikAura += Math.min(50, jeda) / 1000;
+    // Perangkat yang kewalahan mendapat gambar aura sedikit lebih kecil, supaya geraknya tetap mulus.
+    rata += (Math.min(60, jeda) - rata) * 0.06;
+    if (++hitung > 45 && rata > 22 && W * mutu > 620) { mutu *= 0.8; hitung = 0; rata = 16; ukurAura(); } else susunAura();
     if (!putar) lukis(kini);
   }
 
@@ -66,7 +70,7 @@
     S = Math.min(devicePixelRatio || 1, 2, 1800 / k.width);
     W = Math.round(k.width * S); H = Math.round(k.height * S);
     for (const c of [kanvas, lapisan, tepi]) { c.width = W; c.height = H; }
-    if (AURA) { if (!hidup) [hidup, ch] = buat(); hidup.width = W; hidup.height = H; susunAura(); }
+    if (AURA) { if (!hidup) [hidup, ch] = buat(); ukurAura(); }
     // Bayangan di dinding cukup digambar sekali per ukuran.
     bayang.forEach((c, i) => {
       c.width = W; c.height = H;

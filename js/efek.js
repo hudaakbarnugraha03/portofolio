@@ -7,9 +7,9 @@
   const akar = document.documentElement, panggung = $(".panggung");
 
   // Warna efek mengikuti warna situs.
-  const INK = "#0d1138", KORAL = "#ff4a2e", KUNING = "#ffe45c", ES = "#8fd0ff";
-  Object.assign(P, { shade: ES, shadeDeep: "#4aa3f0", line: INK, accent: KORAL, ink: INK, sfx: [INK, "#ffffff"] });
-  const kuning = { col: KUNING, edge: INK };
+  const INK = "#05070f", LISTRIK = "#0b4dff", NEON = "#39d5ff", VOLT = "#d8ff36";
+  Object.assign(P, { shade: "#8fd6ff", shadeDeep: "#2f7bff", line: INK, accent: VOLT, ink: INK, sfx: ["#ffffff", LISTRIK] });
+  const volt = { col: VOLT, edge: INK };
 
   // Kanvas kedua di belakang tokoh, untuk ledakan yang muncul dari balik badan.
   const belakang = fx.Base.prototype.backLayer.call({ root: $(".hero") });
@@ -44,6 +44,20 @@
     fx.ring(x, y, { rx: lebar, ry: besar * 0.6, life: 0.4, w: 7, col: "#ffffff", stroke: INK });
   }
 
+  // Garis kejut dari tepi layar. Versi bawaan Sakuga berwarna tinta dan hilang di latar gelap, jadi di sini terang.
+  function garisKejut(x, y, r) {
+    const jauh = Math.hypot(innerWidth, innerHeight), garis = Array.from({ length: 46 }, (_, i) => ({ a: (i + rnd(0.8)) / 46 * 6.283, m: rnd(1, 1.7), w: rnd(0.005, 0.02), c: i % 4 ? "#ffffff" : NEON }));
+    fx.add(0.42, (k) => {
+      const g = fx.g, sisa = 1 - k * k;
+      for (const q of garis) {
+        const d = r * q.m * (1 + k * 1.1), w = q.w * sisa;
+        g.beginPath(); g.moveTo(x + Math.cos(q.a) * d, y + Math.sin(q.a) * d);
+        g.lineTo(x + Math.cos(q.a - w) * jauh, y + Math.sin(q.a - w) * jauh); g.lineTo(x + Math.cos(q.a + w) * jauh, y + Math.sin(q.a + w) * jauh);
+        g.fillStyle = q.c; g.fill();
+      }
+    });
+  }
+
   /* ---------- potret ---------- */
   let jarak = 0, kataBerikut = 0, sisi = 1, nomor = 0;
   const KATA = ["supa", "shakin", "byun", "shun", "bachi"];
@@ -60,7 +74,7 @@
     if (nomor % 3 === 0) fx.windRibbon(x - Math.cos(arah) * 60, y - Math.sin(arah) * 60, { len: 150, ang: arah, curl: sisi, thick: 10 });
     if (besar > 0.55 && fx.now > kataBerikut) {
       kataBerikut = fx.now + 1.3;
-      sfx(KATA[nomor % KATA.length], x + nx * 110, y + ny * 90 - 30, { size: 130, rot: -0.14, life: 0.8, ...kuning });
+      sfx(KATA[nomor % KATA.length], x + nx * 110, y + ny * 90 - 30, { size: 130, rot: -0.14, life: 0.8, ...volt });
       fx.impactFlash(x, y, { r: 74 });
     }
   }
@@ -71,28 +85,33 @@
     const t = at($("#tukar")), c = at(panggung, 0.5, 0.452), k = at(panggung, 0.5, 0.96), b = Math.max(0.55, Math.min(1.25, c.h / 828));
     fx.burst(t.x, t.y, { r: 70, spikes: 15, life: 0.36 });
     pegas($("#tukar"), { sx: 1.16, sy: 0.62, r: -3 });
-    P.accent = ya ? KUNING : KORAL;
-    if (!ya) {
+        if (!ya) {
       sfx("shururu", c.x - 190 * b, c.y - 60, { size: 190 * b, ...hollow() });
       for (const s of [-1, 1]) fx.windRibbon(c.x + s * 70, c.y + 120 * b, { len: 230 * b, ang: s > 0 ? -0.5 : Math.PI + 0.5, curl: s, thick: 15, life: 0.7 });
       for (let i = 0; i < 6; i++) fx.puff(c.x + (i % 2 ? 1 : -1) * rnd(130, 260) * b, c.y + rnd(-60, 260) * b, { size: rnd(16, 30) * b, vy: -50, life: rnd(0.7, 1.1) });
       later(260, () => fx.smokeRingWisp(c.x, c.y - 190 * b, { r: 46 * b }));
       return;
     }
+    // Bola ditendang dari tombol ke arah layar, membesar sampai menghantam.
+    fx.add(GAYA_POTRET.tunda / 1000, (k) => {
+      const g = fx.g, x = fx.lerp(t.x, c.x, k), y = fx.lerp(t.y, c.y, k) - Math.sin(k * Math.PI) * 130 * b, r = fx.lerp(16, 104, k * k) * b;
+      for (let i = 1; i <= 7; i++) { const q = Math.max(0, k - i * 0.055); g.fillStyle = i % 2 ? NEON : "#ffffff"; g.beginPath(); g.arc(fx.lerp(t.x, c.x, q), fx.lerp(t.y, c.y, q) - Math.sin(q * Math.PI) * 130 * b, r * (0.8 - i * 0.1), 0, 7); g.fill(); }
+      AuraHitam.bola(g, x, y, r, k * 7);
+    });
     // Ancang-ancang: udara tersedot, kerikil terangkat.
-    sfx("gogo", c.x - 260 * b, c.y + 40, { size: 170 * b, life: 0.6, ...kuning });
+    sfx("gogo", c.x - 260 * b, c.y + 40, { size: 170 * b, life: 0.6, ...volt });
     for (const d of [0, 110, 220]) nanti(d, () => fx.suctionLines(c.x, c.y + 60 * b, 230 * b, 210 * b, { n: 22, len: 110 * b, life: 0.26 }));
     for (let i = 0; i < 9; i++) nanti(i * 30, () => fx.pebble(c.x + rnd(-330, 330) * b, k.y - rnd(0, 120), { size: rnd(8, 17) * b, vy: -rnd(70, 150), life: rnd(0.8, 1.3) }));
     // Hantaman.
     nanti(GAYA_POTRET.tunda, () => {
       fx.inkBurst(c.x, c.y, { r: 330 * b, spikes: 20, life: 0.5, doubleLayer: true, layer: belakang });
       fx.impactRays(c.x, c.y, { innerR: 190 * b, outerR: 560 * b, life: 0.55, layer: belakang });
-      fx.focusLines(c.x, c.y, { rx: 300 * b, ry: 300 * b, outer: 900, n: 60, life: 0.5 });
+      garisKejut(c.x, c.y, 330 * b);
       fx.yutaponCubes(c.x, c.y + 80 * b, { n: 16, speed: 430 * b, size: 20 * b, life: 1.1, spread: 90 * b });
       debu(k.x, k.y - 10, 330 * b, 46 * b);
-      sfx("zubaan", c.x + 20, c.y - 215 * b, { size: 430 * b, rot: -0.1, life: 1.15, ...kuning });
+      sfx("zubaan", c.x + 20, c.y - 215 * b, { size: 430 * b, rot: -0.1, life: 1.15, ...volt });
       pegas($(".jepang"), { sx: 1.5, sy: 0.6, r: 8 });
-      pegas($(".hero h1"), { x: -26, r: -2, dasar: "skewX(-8deg)" });
+      pegas($(".hero h1"), { x: -26, r: -2, dasar: "skewX(-10deg)" });
     });
     // Petir menyambar di sekitar badan.
     for (const [d, x0, y0, x1, y1] of [[180, -330, -210, -190, 150], [280, 340, -170, 210, 190], [430, -260, 60, -380, 280], [520, 250, 30, 390, 260]])
@@ -101,7 +120,7 @@
     // Mata berkilat setelah wujudnya utuh.
     nanti(GAYA_POTRET.tunda + 1020, () => {
       for (const u of [0.456, 0.544]) { const m = at(panggung, u, 0.4507); fx.starNova(m.x, m.y, { r: 62 * b, life: 0.42 }); }
-      const m = at(panggung, 0.68, 0.3); sfx("kiraan", m.x, m.y, { size: 210 * b, life: 0.9, ...kuning });
+      const m = at(panggung, 0.68, 0.3); sfx("kiraan", m.x, m.y, { size: 210 * b, life: 0.9, ...volt });
     });
   }
 
@@ -119,9 +138,9 @@
   document.addEventListener("pointerdown", (ev) => {
     const a = ev.target.closest("a.tombol, .kontak ul a, dialog .tombol");
     if (!a) return;
-    const c = at(a); pegas(a, { sx: 1.06, sy: 0.72, dasar: a.matches(".tombol") ? "skewX(-8deg)" : "" });
+    const c = at(a); pegas(a, { sx: 1.06, sy: 0.72, dasar: a.matches(".tombol") ? "skewX(-10deg)" : "" });
     fx.burst(ev.pageX, ev.pageY, { r: 52 }); fx.shards(ev.pageX, ev.pageY, { n: 7, speed: 220, size: 7, arc: 6.28 });
-    sfx("kachi", c.x + c.w / 2 - 20, c.y - c.h / 2 - 22, { size: 96, ...kuning });
+    sfx("kachi", c.x + c.w / 2 - 20, c.y - c.h / 2 - 22, { size: 96, ...volt });
   });
 
   /* ---------- jendela detail: jatuh dari atas seperti Ground-Slam Dialog ---------- */
@@ -146,7 +165,7 @@
         const y = Math.min(c.y + c.h / 2, scrollY + innerHeight - 8);
         debu(c.x, y, c.w * 0.52, Math.min(34, c.w * 0.08));
         for (const s of [-1, 1]) fx.yutaponCubes(c.x + s * c.w * 0.48, y - 20, { n: 6, speed: 300, size: 15, dir: -Math.PI / 2 + s * 0.5, arc: 1.3 });
-        sfx("zudon", c.x + c.w * 0.3, c.y - c.h * 0.34, { size: Math.min(250, c.w * 0.42), ...kuning });
+        sfx("zudon", c.x + c.w * 0.3, c.y - c.h * 0.34, { size: Math.min(250, c.w * 0.42), ...volt });
       });
     } else if (kotak) {
       naik(false);
@@ -156,7 +175,7 @@
   });
   pengamat.observe(dialog, { attributes: true, attributeFilter: ["open"] });
   $$(".kartu .foto").forEach((f) => f.addEventListener("click", (ev) => {
-    const c = at(f); fx.zSlash(c.x, c.y, c.w * 0.8, c.h * 0.5); sfx("supa", ev.detail ? ev.pageX : c.x, (ev.detail ? ev.pageY : c.y) - 50, { size: 170, ...kuning });
+    const c = at(f); fx.zSlash(c.x, c.y, c.w * 0.8, c.h * 0.5); sfx("supa", ev.detail ? ev.pageX : c.x, (ev.detail ? ev.pageY : c.y) - 50, { size: 170, ...volt });
   }));
 
   /* ---------- menu ---------- */
@@ -179,15 +198,15 @@
       if (!d.isIntersecting) continue;
       lihat.unobserve(d.target);
       const h = d.target, r = document.createRange(); r.selectNodeContents(h.firstChild);
-      const k = r.getBoundingClientRect(), x = k.left + scrollX, y = k.bottom + scrollY;
-      pegas(h, { y: -46, sx: 0.94, sy: 1.18, dasar: "skewX(-8deg)" });
+      const k = r.getBoundingClientRect(), x = k.left + scrollX, y = h.getBoundingClientRect().bottom + scrollY, tinggi = parseFloat(getComputedStyle(h).fontSize) * 0.75;
+      pegas(h, { y: -46, sx: 0.94, sy: 1.18, dasar: "skewX(-10deg)" });
       later(120, () => {
-        pegas(h, { sx: 1.06, sy: 0.74, dasar: "skewX(-8deg)" });
+        pegas(h, { sx: 1.06, sy: 0.74, dasar: "skewX(-10deg)" });
         fx.puff(x + 6, y, { size: 17, vx: -60, vy: -14 }); fx.puff(x + k.width, y, { size: 17, vx: 60, vy: -14 });
         fx.shards(x + k.width / 2, y, { n: 8, speed: 210, size: 7, arc: 2.6 });
-        fx.ticks(x + k.width + 8, y - k.height, { n: 3, r: 8, len: 22 });
+        fx.ticks(x + k.width + 8, y - tinggi, { n: 3, r: 8, len: 22 });
         const w = Math.min(190, innerWidth * 0.34);
-        sfx(KATA_JUDUL[h.parentNode.id] || "don", Math.min(x + k.width + w * 0.55, innerWidth - w * 0.6), y - k.height * 1.25, { size: w, ...kuning });
+        sfx(KATA_JUDUL[h.parentNode.id] || "don", Math.min(x + k.width + w * 0.55, innerWidth - w * 0.6), y - tinggi * 0.9, { size: w, ...volt });
       });
     }
   }, { threshold: 1, rootMargin: "0px 0px -18% 0px" });

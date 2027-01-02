@@ -6,6 +6,8 @@ const NAMA_JEPANG = "フダ"; // tulisan katakana besar di layar pertama
     tentang: "プロフィール", pencapaian: "ハイライト", keahlian: "スキル",
     proyek: "プロジェクト", bisnis: "ビジネス", kontak: "コンタクト",
   };
+  // Salinan teks untuk efek nama yang terbelah (lihat .hero h1 di css/anime.css).
+  for (const s of document.querySelectorAll(".hero h1 span")) s.dataset.teks = s.textContent;
   document.querySelector(".jepang").textContent = NAMA_JEPANG;
   for (const [id, teks] of Object.entries(KATAKANA)) {
     const h = document.querySelector(`#${id} > h2`);

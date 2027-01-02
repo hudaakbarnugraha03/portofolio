@@ -1,97 +1,119 @@
-/* Lapisan gaya anime di atas gaya.css */
-@font-face{font-family:"Dela Gothic One";src:url(../assets/font/dela-gothic-one-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0-FF,U+2000-206F}
+/* Halaman utama: malam stadion, hitam dan biru listrik. Lapisan di atas gaya.css */
 @font-face{font-family:"Dela Gothic One";src:url(../assets/font/dela-gothic-one-japanese-400-normal-1.woff2) format("woff2");font-display:swap;unicode-range:U+30A0-30FF}
+@font-face{font-family:"Saira Extra Condensed";src:url(../assets/font/saira-extra-condensed-latin-700-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Saira Extra Condensed";src:url(../assets/font/saira-extra-condensed-latin-900-normal.woff2) format("woff2");font-weight:800 900;font-display:swap}
 @font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/font/zen-kaku-gothic-new-latin-500-normal.woff2) format("woff2");font-weight:400 500;font-display:swap}
 @font-face{font-family:"Zen Kaku Gothic New";src:url(../assets/font/zen-kaku-gothic-new-latin-700-normal.woff2) format("woff2");font-weight:600 900;font-display:swap}
-:root{--kertas:#fff;--nila:#0d1138;--malam:#141a4a;--kuning:#ffe45c;--redup:#4b5078;--tinta:4px solid #0d1138;--jatuh:7px 7px 0 #0d1138}
+:root{
+  --hitam:#05070f; --dasar:#080c1e; --panel:#0e1533; --listrik:#0b4dff; --neon:#39d5ff; --volt:#d8ff36; --putih:#f3f7ff;
+  --kertas:var(--dasar); --nila:var(--putih); --malam:var(--hitam); --koral:var(--neon); --redup:#9fb0dc; --garis:#3f62c9;
+  --tajam:"Saira Extra Condensed","Arial Narrow",sans-serif;
+  --jala:repeating-linear-gradient(58deg,#2c56d626 0 1.5px,transparent 1.5px 34px),repeating-linear-gradient(-58deg,#2c56d626 0 1.5px,transparent 1.5px 34px); /* jaring gawang */
+  --sudut:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+}
+html{color-scheme:dark;background:var(--hitam)}
 body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;font-weight:500}
-h1,h2,h3,.nav-nama,.hitung b,.tombol,.lencana,.status{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;font-stretch:normal;letter-spacing:0}
+h1,h2,h3,.nav-nama,.hitung b,.tombol,.lencana,.status,.tukar b{font-family:var(--tajam);font-weight:900;font-stretch:normal;letter-spacing:.005em;text-transform:uppercase}
+:focus-visible{outline-color:var(--volt)}
+::selection{background:var(--volt);color:var(--hitam)}
 
 /* Sakuga VFX */
-:root{--sk-ink:#0d1138;--sk-card:#ff4a2e;--sk-acc:#ffe45c;--sk-soft:#8fd0ff;--sk-r:0px;--sk-bw:3px;--sk-btn-sh:5px 5px 0 #0d1138}
-sakuga-button::part(button){font:400 1rem/1.1 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;padding:14px 24px;color:#0d1138}
+:root{--sk-ink:#05070f;--sk-card:#39d5ff;--sk-acc:#d8ff36;--sk-soft:#0b4dff;--sk-r:0px;--sk-bw:0px;--sk-btn-sh:none}
+sakuga-button::part(button){font:900 1.3rem/1 var(--tajam);letter-spacing:.02em;text-transform:uppercase;padding:13px 26px 14px 22px;color:var(--hitam)}
 .fx-belakang{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 canvas.sakuga-fx{background:none;border:0;padding:0;margin:0;max-width:none;max-height:none;overflow:visible}
 
 /* navigasi */
-.nav{background:#fff;border:3px solid #0d1138;border-radius:0;box-shadow:5px 5px 0 #0d1138;padding:5px 5px 5px 18px}
-.nav-nama{font-size:.9375rem}
+.nav{background:#05070ff2;border:0;border-bottom:2px solid var(--listrik);border-radius:0;box-shadow:none;padding:5px 5px 5px 20px;color:var(--putih)}
+.nav-nama{font-size:1.35rem;line-height:1}
 .nav nav a,.nav-tombol{border-radius:0;font-weight:700}
-.nav nav a:hover{background:var(--kuning)}
-.nav nav a:last-child:hover{background:var(--koral)}
+.nav nav a:hover{background:var(--panel);color:var(--neon)}
+.nav nav a:last-child,.nav-tombol{background:var(--listrik);color:#fff}
+.nav nav a:last-child:hover{background:var(--volt);color:var(--hitam)}
 
 /* layar pertama */
-.hero{background:radial-gradient(circle,#8fd0ff 2.6px,transparent 3px) 0 0/18px 18px,#fff}
-.latar{position:absolute;inset:0;z-index:-1;clip-path:polygon(41% 0,100% 0,100% 100%,27% 100%);background:#0d1138}
-.latar i{position:absolute;inset:0;clip-path:polygon(calc(41% + 9px) 0,100% 0,100% 100%,calc(27% + 9px) 100%)}
-.latar .langit{background:url(../assets/gambar/langit.webp) 70% 30%/125% auto}
+.hero{background:var(--jala),var(--hitam)}
+.latar{position:absolute;inset:0;z-index:-1;clip-path:polygon(41% 0,100% 0,100% 100%,27% 100%);background:var(--neon)}
+.latar i{position:absolute;inset:0;clip-path:polygon(calc(41% + 5px) 0,100% 0,100% 100%,calc(27% + 5px) 100%)}
+.latar .langit{background:url(../assets/gambar/langit.webp) 50% 100%/cover}
 .latar .fokus{background:url(../assets/gambar/fokus.webp) 50% 45%/cover;-webkit-mask:radial-gradient(circle at 58% 46%,#000 calc(var(--buka)*1%),transparent calc(var(--buka)*1% + .3%));mask:radial-gradient(circle at 58% 46%,#000 calc(var(--buka)*1%),transparent calc(var(--buka)*1% + .3%));transition:--buka .95s cubic-bezier(.5,0,.3,1);--buka:0}
 @property --buka{syntax:"<number>";inherits:false;initial-value:0}
 [data-aura] .latar .fokus{--buka:120}
-.jepang{position:absolute;z-index:0;right:calc(var(--tepi) - 6px);bottom:min(11vh,100px);margin:0;writing-mode:vertical-rl;font:400 min(8.6vw,18svh)/1 "Dela Gothic One",sans-serif;color:var(--kuning);-webkit-text-stroke:.13em #0d1138;paint-order:stroke fill;text-shadow:.05em .05em 0 #0d1138}
-.hero h1 span{width:max-content}
-.hero h1{font-size:min(6.1vw,14.5svh,8.6rem);line-height:1.02;top:max(19svh,118px);transform:skewX(-8deg);transform-origin:0 100%;z-index:2;color:#fff;-webkit-text-stroke:.17em #0d1138;paint-order:stroke fill;text-shadow:.07em .07em 0 var(--koral)}
-.ringkas{z-index:2;top:calc(max(19svh,118px) + min(6.1vw,14.5svh,8.6rem)*3.06 + 26px);gap:8px;font-weight:700}
-.ringkas li{background:#fff;border:3px solid #0d1138;padding:6px 14px 6px 10px;width:max-content;max-width:86vw}
+.jepang{position:absolute;z-index:0;right:calc(var(--tepi) - 6px);bottom:min(6vh,60px);margin:0;writing-mode:vertical-rl;font:400 min(9vw,19svh)/1 "Dela Gothic One",sans-serif;color:transparent;-webkit-text-stroke:3px #fff}
+/* nama terbelah: dua salinan dipotong miring lalu digeser */
+.hero h1{--u:min(10.4vw,23svh,14.5rem);font-size:var(--u);line-height:.8;top:max(16svh,104px);transform:skewX(-10deg);transform-origin:0 100%;z-index:2;color:#fff}
+.hero h1 span{position:relative;width:max-content;color:transparent}
+.hero h1 span::before,.hero h1 span::after{content:attr(data-teks);position:absolute;left:0;top:0;color:#fff;white-space:pre}
+.hero h1 span::before{clip-path:polygon(-5% -10%,105% -10%,105% 39%,-5% 60%)}
+.hero h1 span::after{clip-path:polygon(-5% 63.5%,105% 42.5%,105% 110%,-5% 110%);left:.05em}
+.hero h1 span:last-child::after{color:var(--neon)}
+.ringkas{z-index:2;top:calc(max(16svh,104px) + min(10.4vw,23svh,14.5rem)*2.4 + 26px);gap:6px;font-weight:700}
+.ringkas li{background:var(--hitam);border-left:4px solid var(--listrik);padding:6px 16px 6px 12px;width:max-content;max-width:86vw}
+.ringkas svg{color:var(--neon)}
 .panggung{left:60%;--t:min(101.2svh,1230px,64.4vw)}
-.tukar b{font-family:"Dela Gothic One";font-weight:400;font-size:1rem}
-.tukar{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);padding:8px 20px 8px 8px}
-.tukar svg{border-radius:0;border-width:0;background:var(--kuning);width:48px;height:48px;padding:11px;stroke-width:2.6}
-.tukar:hover{background:var(--kuning)}
-.tukar small{color:inherit}
-.info{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);width:206px;padding:4px 16px 14px;gap:14px;font-weight:500}
-.info>div{border-top:3px solid #0d1138;padding-top:12px}
+.tukar{background:var(--volt);color:var(--hitam);padding:8px 26px 8px 8px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)}
+.tukar b{font-size:1.45rem;line-height:1}
+.tukar svg,.tukar:hover svg,.tukar[aria-pressed=true] svg{border-radius:0;border-width:0;background:var(--hitam);color:var(--volt);width:48px;height:48px;padding:11px;stroke-width:2.6}
+.tukar:hover{background:#fff}
+.tukar small{color:inherit;line-height:1.2}
+.info{background:#05070fe8;width:214px;padding:6px 20px 18px;gap:14px;font-weight:500;clip-path:var(--sudut);border-top:4px solid var(--neon)}
+.info>div{border-top:1.5px solid #24408f;padding-top:12px}
 .info>div:first-child{border:0}
 .info b{font-weight:700}
-.hitung b{font-size:1.75rem}
+.hitung b{font-size:2.9rem;line-height:.9;color:#fff}
 
 /* bagian dengan potongan miring */
-.pita>h2{animation:none}
 .pita{padding-block:clamp(96px,12vw,180px)}
-.pita.kontak{padding-bottom:28px}
-.pita>h2{font-size:clamp(2.5rem,6.6vw,6rem);line-height:1;transform:skewX(-8deg);transform-origin:0 100%;color:#fff;-webkit-text-stroke:.16em #0d1138;paint-order:stroke fill;text-shadow:.07em .07em 0 var(--koral);display:flex;flex-direction:column-reverse;gap:.35em;margin-bottom:clamp(44px,5vw,70px)}
-.kana{font-size:.27em;-webkit-text-stroke:0;text-shadow:none;color:#fff;background:#0d1138;width:max-content;padding:.35em .8em}
+.pita>h2{animation:none;font-size:clamp(4.2rem,11vw,10rem);line-height:.8;transform:skewX(-10deg);transform-origin:0 100%;color:#fff;display:flex;flex-direction:column-reverse;gap:.16em;margin-bottom:clamp(40px,5vw,70px)}
+.kana{font:400 clamp(.9rem,1.3vw,1.15rem)/1 "Dela Gothic One",sans-serif;color:var(--hitam);background:var(--neon);width:max-content;padding:.5em .8em}
 .tentang,.keahlian,.kontak{--m:min(5vw,70px);clip-path:polygon(0 var(--m),100% 0,100% calc(100% - var(--m)),0 100%);margin-block:calc(var(--m)*-1);position:relative;z-index:1}
 .kontak{clip-path:polygon(0 var(--m),100% 0,100% 100%,0 100%);margin-bottom:0}
-.tentang{background:radial-gradient(circle,#26307c 2.6px,transparent 3px) 0 0/18px 18px,#141a4a}
-.tentang .fakta{background:#fff;color:#0d1138;border:var(--tinta);box-shadow:7px 7px 0 var(--koral);padding:26px}
-.tentang .fakta dt{color:#c12a14;font-weight:700}
+.tentang{background:var(--jala),#0a1233}
 .tentang .utama{font-weight:700}
-.pencapaian,.proyek{background:radial-gradient(circle,#dcefff 2.6px,transparent 3px) 0 0/18px 18px,#fff}
-.usaha{background:#fff}
+.tentang .utama+p{color:#c4d1f5}
+.tentang .fakta{background:var(--hitam);padding:30px;clip-path:var(--sudut)}
+.tentang .fakta dt{color:var(--neon);font-weight:700}
+.pencapaian{background:var(--dasar)}
+/* lingkaran tengah lapangan di sudut atas daftar proyek */
+.proyek{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 1000' fill='none' stroke='%231a3fae' stroke-width='5'%3E%3Ccircle cx='500' cy='500' r='420'/%3E%3Ccircle cx='500' cy='500' r='12' fill='%231a3fae'/%3E%3Cpath d='M500 0V1000'/%3E%3C/svg%3E") calc(100% + min(14vw,200px)) max(-15vw,-220px)/min(48vw,680px) auto no-repeat,var(--dasar)}
+.usaha{background:var(--jala),var(--hitam)}
+.keahlian{background:var(--listrik)}
+.keahlian .kana{background:var(--volt)}
 
-/* panel manga */
-.bingkai,.kartu .foto{--p:polygon(0 0,100% 3.5%,98.5% 100%,1.5% 97%);background:#0d1138;padding:6px;clip-path:var(--p);overflow:visible}
+/* panel */
+.bingkai,.kartu .foto{--p:polygon(0 0,100% 3.5%,98.5% 100%,1.5% 97%);background:var(--listrik);padding:5px;clip-path:var(--p);overflow:visible}
 .bingkai img,.kartu img{clip-path:var(--p);transition:scale .35s}
 .kartu .foto:hover img{scale:1}
-.kartu .foto:hover{background:var(--koral)}
+.kartu .foto:hover{background:var(--volt)}
 .kartu{transition:translate .2s}
 .kartu:hover{translate:0 -5px}
-.lencana{left:16px;top:20px;background:var(--kuning);clip-path:none;border:3px solid #0d1138;padding:6px 14px;transform:rotate(-4deg)}
-h3{font-size:clamp(1.35rem,2.1vw,1.9rem);line-height:1.1}
-.acara{font-weight:700}
-.status{font-size:.875rem;transform:skewX(-8deg);font-weight:400}
-.tombol{clip-path:none;transform:skewX(-8deg);border:3px solid #0d1138;box-shadow:4px 4px 0 #0d1138;padding-inline:20px;font-size:.9375rem;transition:translate .12s,box-shadow .12s,background .12s}
-.tombol:hover,.tombol:focus-visible{background:var(--kuning);color:#0d1138;translate:2px 2px;box-shadow:2px 2px 0 #0d1138}
-.tombol.sepi{background:#fff}
-.tombol.sepi:hover,.tombol.sepi:focus-visible{background:var(--kuning);color:#0d1138}
+.lencana{left:18px;top:22px;background:var(--volt);color:var(--hitam);clip-path:none;padding:6px 14px 7px;font-size:1.25rem;line-height:1;transform:skewX(-10deg)}
+h3{font-size:clamp(2rem,3.1vw,2.9rem);line-height:.92}
+.acara{font-weight:700;color:var(--neon)}
+.status{background:var(--listrik);font-size:1.15rem;line-height:1;padding:7px 14px;transform:skewX(-10deg)}
+.tombol{clip-path:none;transform:skewX(-10deg);background:var(--neon);color:var(--hitam);padding:0 24px;font-size:1.3rem;letter-spacing:.02em;transition:background .12s,color .12s}
+.tombol:hover,.tombol:focus-visible{background:var(--volt);color:var(--hitam)}
+.tombol.sepi{background:#1c2c6b;color:#fff}
+.tombol.sepi:hover,.tombol.sepi:focus-visible{background:var(--volt);color:var(--hitam)}
 .aksi{gap:14px}
-.tiga>div{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);padding:24px}
-.tiga{gap:clamp(24px,2.6vw,36px)}
-.alat li{border:2.5px solid #0d1138;font-weight:700;padding:6px 12px 6px 9px}
+.tiga>div{background:var(--hitam);border:0;clip-path:var(--sudut);padding:28px}
+.tiga{gap:clamp(18px,2vw,28px)}
+.alat li{background:#fff;color:#0a1233;font-weight:700;padding:6px 12px 6px 9px}
 .poin li{font-weight:700}
+.poin li::before,.alat i{background:var(--volt)}
 
-.kontak{background:var(--koral) url(../assets/gambar/fokus.webp) 60% 40%/cover}
+.kontak{background:var(--listrik) url(../assets/gambar/fokus.webp) 60% 40%/cover;color:#fff}
+.kontak .kana{background:var(--volt)}
 .kontak .teks{font-weight:700}
-.kontak ul{background:#fff;border:var(--tinta);box-shadow:var(--jatuh);max-width:480px}
-.kontak ul a,.kontak ul li:last-child a{border:0;padding-inline:20px}
-.kontak ul li+li a{border-top:3px solid #0d1138}
-.kontak ul a:hover{padding-inline:20px;background:var(--kuning);color:inherit}
+.kontak ul{background:var(--hitam);max-width:480px;clip-path:var(--sudut)}
+.kontak ul a,.kontak ul li:last-child a{border:0;padding:17px 24px}
+.kontak ul li+li a{border-top:1.5px solid #24408f}
+.kontak ul a:hover{padding-inline:24px;background:var(--volt);color:var(--hitam)}
 .kontak .hias{width:min(54vw,860px);right:max(-1vw,-20px)}
-footer span{background:#fff;border:2.5px solid #0d1138;padding:3px 12px}
+footer span{background:var(--hitam);padding:4px 12px}
 
-dialog{border:5px solid #0d1138}
-dialog::backdrop{background:#0d1138d9}
+dialog{background:#0a1233;border:0;border-top:6px solid var(--neon)}
+dialog::backdrop{background:#03050ce0}
 
 @media (prefers-reduced-motion:no-preference){
   /* hentakan kecil saat berubah wujud */
@@ -99,15 +121,14 @@ dialog::backdrop{background:#0d1138d9}
   @keyframes hentak{0%,100%{margin-left:0}15%{margin-left:-9px}30%{margin-left:8px}45%{margin-left:-6px}60%{margin-left:5px}80%{margin-left:-2px}}
 }
 @media (max-width:1100px){.panggung{left:64%}.jepang{display:none}}
-@media (max-width:900px){.pita.kontak{padding-bottom:0}.kontak .hias{width:min(118vw,820px);right:auto;margin-top:10px}.nav nav{border-radius:0;border:3px solid #0d1138;box-shadow:5px 5px 0 #0d1138}}
+@media (max-width:900px){.pita.kontak{padding-bottom:0}.kontak .hias{width:min(118vw,820px);right:auto;margin-top:10px}.nav nav{border-radius:0;background:var(--hitam);border-bottom:2px solid var(--listrik);box-shadow:none}}
 @media (max-width:700px),(max-aspect-ratio:1/1){
-  .hero h1{font-size:min(13.4vw,6.6rem);padding-left:.08em}
+  .hero h1{--u:min(23vw,11rem);font-size:var(--u);padding-left:.06em}
   .latar{clip-path:polygon(0 46%,100% 34%,100% 100%,0 100%)}
-  .latar i{clip-path:polygon(0 calc(46% + 7px),100% calc(34% + 7px),100% 100%,0 100%)}
-  .latar .langit{background-size:auto 120%}
+  .latar i{clip-path:polygon(0 calc(46% + 5px),100% calc(34% + 5px),100% 100%,0 100%)}
   .panggung{left:50%;--t:min(124.2vw,73.6svh,1035px)}
   .ringkas{margin-bottom:max(-16.2vw,-9.6svh,-135px)}  /* ruang kosong untuk api di atas kepala boleh tertimpa */
-  .tukar{border-radius:0;box-shadow:5px 5px 0 #0d1138;background:#fff;right:calc(var(--tepi) + 4px)}
+  .tukar{border-radius:0;box-shadow:none;background:var(--volt);right:var(--tepi);padding:7px 22px 7px 7px}
 }
 #bagian{overflow-x:clip}  /* kanvas di belakang tombol Sakuga lebih lebar dari layar ponsel sempit */
-@media (max-width:389px){.pita>h2{font-size:10vw}}
+@media (max-width:389px){.pita>h2{font-size:18vw}}
