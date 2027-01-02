@@ -23,7 +23,9 @@ Kalau ingin tokohnya mirip Anda, unggah foto Anda ke alat gambar AI, lalu minta 
 
 > Karakter yang sama dengan pose, posisi, dan ukuran persis sama, dalam mode kekuatan: mata menyala, rambut berkibar, latar transparan.
 
-Aura api hitam di sekelilingnya digambar dan digerakkan oleh `js/aura.js`, jadi tidak perlu ada di foto. Warnanya bisa diubah di baris `WARNA`, dan pangkal apinya mengikuti badan di titik `GARIS`.
+Aura api hitam di sekelilingnya digambar dan digerakkan oleh `js/aura.js`, jadi tidak perlu ada di foto. Warnanya bisa diubah di baris `WARNA`, dan pangkal apinya mengikuti badan di titik `GARIS`. Kecepatannya di baris `TEMPO` (0.5 tenang, 1.5 liar).
+
+Latar stadionnya gambar 3D: `langit.webp` (malam), `fokus.webp` (saat aura menyala), dan `kaca.webp` (pecahan kaca di depan). Ketiganya bergeser dengan jarak berbeda mengikuti kursor, diatur di bagian akhir `js/anime.js`. Nomor punggung 03 menyatu dengan gambar tokoh, jadi menggantinya berarti mengganti gambarnya.
 
 Gambar proyek berukuran 1260 × 840 piksel.
 
@@ -47,4 +49,4 @@ Buka **Settings → Pages** di repo ini, pilih **Deploy from a branch**, lalu pi
 
 ## Kredit
 
-Gambar patung dan ularnya, tokoh anime, serta aura dibuat khusus untuk situs ini. Font Mona Sans, Dela Gothic One, dan Zen Kaku Gothic New (SIL OFL 1.1). Logo alat dari [Simple Icons](https://simpleicons.org) (CC0). Efek dari [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) karya Justin Finkelman (MIT, lisensi di `vendor/sakuga-vfx/LICENSE`).
+Gambar patung dan ularnya, tokoh anime, serta aura dibuat khusus untuk situs ini. Font Mona Sans, Saira Extra Condensed, Dela Gothic One, dan Zen Kaku Gothic New (SIL OFL 1.1). Logo alat dari [Simple Icons](https://simpleicons.org) (CC0). Efek dari [Sakuga VFX](https://github.com/finktheartist/sakuga-vfx) karya Justin Finkelman (MIT, lisensi di `vendor/sakuga-vfx/LICENSE`).

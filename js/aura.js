@@ -58,7 +58,7 @@ window.AuraHitam = (() => {
 
   // Kilat cahaya yang mengalir dari mata.
   function mata(c, t) {
-    for (const [x0, y0, arah, p, l] of [[1122, 600, 1, 600, 26], [884, 604, -1, 300, 15]])
+    for (const [x0, y0, arah, p, l] of [[1040, 552, 1, 640, 25], [814, 532, -1, 340, 15]])
       for (const [tebal, warna] of [[1, "#1557ff"], [0.66, "#5cecff"], [0.3, "#ffffff"]]) {
         const a = [], b = [];
         for (let i = 0; i <= 26; i++) {

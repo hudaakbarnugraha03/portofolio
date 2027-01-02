@@ -119,7 +119,7 @@
     nanti(GAYA_POTRET.tunda + 420, () => fx.auraSwirl(k.x, k.y - 20, 330 * b, { life: 0.9, layer: belakang }));
     // Mata berkilat setelah wujudnya utuh.
     nanti(GAYA_POTRET.tunda + 1020, () => {
-      for (const u of [0.456, 0.544]) { const m = at(panggung, u, 0.4507); fx.starNova(m.x, m.y, { r: 62 * b, life: 0.42 }); }
+      for (const [u, v] of [[0.427, 0.413], [0.508, 0.424]]) { const m = at(panggung, u, v); fx.starNova(m.x, m.y, { r: 62 * b, life: 0.42 }); }
       const m = at(panggung, 0.68, 0.3); sfx("kiraan", m.x, m.y, { size: 210 * b, life: 0.9, ...volt });
     });
   }
